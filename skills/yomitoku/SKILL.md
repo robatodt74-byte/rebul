@@ -1,13 +1,13 @@
 ---
-name: pr-review
-description: "Use when reviewing a diff or PR. コードの差分（PR・ブランチ・未コミットの変更）をレビューし、重要度つきの指摘を「ファイル:行」の根拠付きで返す。「レビューして」「PR見て」「この差分大丈夫？」「マージしていい？」と頼まれたとき、またAIや人が書いた変更を人が見る前に一次レビューするときに使う。セキュリティ監査そのもの（secure-code-review）、作り込みすぎだけを探す依頼（ponytail-review）、コードを書く・直す作業（code-writing）には使わない。"
+name: yomitoku
+description: "Use when reviewing a diff or PR. コードの差分（PR・ブランチ・未コミットの変更）をレビューし、重要度つきの指摘を「ファイル:行」の根拠付きで返す。「レビューして」「PR見て」「この差分大丈夫？」「マージしていい？」と頼まれたとき、またAIや人が書いた変更を人が見る前に一次レビューするときに使う。セキュリティ監査そのもの（secure-code-review）、作り込みすぎだけを探す依頼（ponytail-review）、コードを書く・直す作業（kakikomu）には使わない。"
 metadata:
   author: Hephaestus (uedatoma)
   tags: [code-review, pull-request, quality]
   version: "0.1.0"
 ---
 
-# pr-review
+# yomitoku
 
 ## Purpose
 

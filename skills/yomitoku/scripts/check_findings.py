@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pr-review の指摘が実在する行を指しているかを照合する。
+"""yomitoku の指摘が実在する行を指しているかを照合する。
 
 指摘ファイルから `[Important|Nit|Pre-existing] path:line `quote`` の行を拾い、
 path が --root 配下に在り、line が範囲内で、quote が line の前後2行に含まれるかを確かめる。
