@@ -77,6 +77,49 @@ FizzBuzz
 
 **検証:** READMEからコードを取り出して `python3 fizzbuzz.py` で再実行し、標準出力を期待値と `diff -u` で照合しました。1（通常値）、3（Fizz）、5（Buzz）、15（FizzBuzz）を含む全15行が一致しました。実装の `number % 15 == 0` を一時的に `number % 15 == 1` に変えると照合が失敗し、元に戻すと合格しました。
 
+## `yomitoku` のレビュー例：FizzBuzz の判定順
+
+### レビュー入力
+
+上の実装を `fizzbuzz.py` に保存した版を基準に、出力を変えずに条件を整理するつもりで、15 の倍数判定を 3 の倍数判定の後ろに移したとします。これは一時ファイルで再現した架空の差分です。上の実装例には適用していません。
+
+```diff
+-    if number % 15 == 0:
+-        return "FizzBuzz"
+     if number % 3 == 0:
+         return "Fizz"
++    if number % 15 == 0:
++        return "FizzBuzz"
+```
+
+Pi での依頼例（上の変更が未コミットの場合）：
+
+```text
+/yt fizzbuzz.py の未コミット差分を、判定順を変えても出力が変わらないか確認してレビューして
+```
+
+### レビュー出力
+
+[yomitoku の書式](skills/yomitoku/SKILL.md#返す形)で、再現結果に基づいて書いたレビューです。行番号は変更後の `fizzbuzz.py` を指します。
+
+```text
+Important 1件・Nit 0件・Pre-existing 0件
+リスク: 中（出力に関わる条件分岐の変更）。
+
+実行した確認:
+- 変更前後で python3 fizzbuzz.py を実行（どちらも終了コード 0）。15 行目は変更前が FizzBuzz、変更後が Fizz。
+- python3 skills/yomitoku/scripts/check_findings.py "$tmp/findings.md" --root "$tmp/review-target"（終了コード 0、1/1 OK）。
+- lint・型チェック・ビルドは未実施。
+
+[Important] fizzbuzz.py:15 `if number % 15 == 0:`
+15 は先に 3 の倍数判定に当たり、Fizz が返るため、FizzBuzz になりません。
+15 の倍数判定を 3 と 5 の倍数判定より前に戻してください。
+
+人が判断すべき点: 修正と再確認を受けてマージするかどうか。
+```
+
+`$tmp` はサンプルの指摘ファイルと変更後の `fizzbuzz.py` を置いた一時ディレクトリです。引用の照合方法は次の節を参照してください。
+
 ## 指摘の引用を照合する
 
 Python 3 の標準ライブラリのみを使用します。レビュー対象の差分と同じ版のファイルを手元に用意し、UTF-8 の指摘ファイルに `` [Important] src/example.py:3 `return total` `` のような見出しを1件1行で書きます。パスは対象リポジトリのルートからの相対パス（空白なし）です。以下は `rebul` のルートから実行します。`findings.md` と `../review-target` は実際の指摘ファイルと対象リポジトリのパスに置き換えてください。
