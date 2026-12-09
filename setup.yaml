@@ -1,0 +1,76 @@
+project: rebul
+description: >-
+  このファイルは手動セットアップの手順書です。このリポジトリには setup.yaml を読み込んで
+  自動実行するツールはありません。必要な方法だけを選んでください。詳細は README.md を参照してください。
+prerequisites:
+  - rebul は非公開です。スキルファイルの取得やクローンには、既存の閲覧権限が必要です。
+
+without_pi:
+  description: 新しいツールのインストールやスキル登録は不要です。
+  skills:
+    kakikomu: skills/kakikomu/SKILL.md
+    yomitoku: skills/yomitoku/SKILL.md
+  path:
+    steps:
+      - ファイルを読めるエージェントに、実装・修正なら kakikomu、差分レビューなら yomitoku のパスと依頼を渡します。
+      - 上のパスは rebul のルートからの相対パスです。別の作業リポジトリを開いている場合は、手元の絶対パスを渡します。
+    example: skills/kakikomu/SKILL.md を読んで、ファイルを変更せずに実装前に確認することを教えて。
+  chat:
+    steps:
+      - 手元のファイルを読めないチャットでは、対象の SKILL.md を添付するか全文を貼ります。
+      - 実装なら仕様と関連コード、レビューなら変更の意図・基準点・差分・変更後のファイルを渡します。
+      - そのサービスで扱ってよい内容だけを渡し、秘密情報は含めません。
+    example: 添付の SKILL.md を読んで、その手順に沿って添付した差分をレビューして。結果はこの会話に返して。
+
+claude_code:
+  prerequisites:
+    - Claude Code が利用でき、手元に rebul があること。
+  steps:
+    - rebul のルートで claude を起動します。信頼確認が出たら、内容を確認し、信頼できる場合にだけ進みます。
+    - >-
+      別の作業リポジトリで使う場合は、そのルートで claude --add-dir "/path/to/rebul" を実行します。
+      /path/to/rebul は手元のパスに置き換えます。
+    - コマンドが表示されなければ起動し直します。スキルのコピーやグローバル設定は不要です。
+  check:
+    inputs: [/kk, /yt]
+    expected: それぞれ引数なしで入力すると、実装・レビュー・外部投稿を始めず、何を依頼したいかを尋ねます。
+
+codex:
+  prerequisites:
+    - Codex CLI が利用でき、手元に rebul があること。
+  steps:
+    - パス指定で使う場合は設定不要です。このリポジトリの /kk と /yt は登録されません。
+    - >-
+      名前で呼び出したい場合だけ、作業リポジトリのルートに .agents/skills/ を作ります。
+      rebul の skills/kakikomu/ と skills/yomitoku/ をフォルダごとその中にコピーします。
+      同名のフォルダは上書きしません。
+    - 作業リポジトリのルートで codex を起動します。コピー後にスキルが表示されなければ再起動します。
+  check:
+    inputs: ['/skills', '$ の補完']
+    expected: 名前で使うためにコピーした場合は、kakikomu と yomitoku が候補に表示されます。
+    example: $kakikomu を選び、ファイルを変更せずに実装前の確認事項を教えて、と入力します。差分レビューには $yomitoku を選びます。
+
+pi:
+  prerequisites:
+    - Pi が利用でき、手元に rebul があること。
+    - read ツールとプロジェクト用プロンプトテンプレートが有効であること。
+  steps:
+    - rebul のルートで pi を起動し、内容を確認して信頼できる場合にプロジェクトを信頼します。
+    - >-
+      .pi/prompts/ のテンプレートが登録されます。同じルートで起動済みの場合は /reload を実行します。
+      別のディレクトリでは自動登録されません。
+    - 短縮コマンドだけを使う場合はスキルの追加インストールは不要です。
+  check:
+    inputs: [/kk, /yt]
+    expected: それぞれ引数なしで入力すると、実装・レビュー・外部投稿を始めず、何を依頼したいかを尋ねます。
+
+review_quote_check:
+  description: >-
+    rebul のセットアップやスキルの読み込みには Python 3 は不要です。
+    レビュー指摘の引用を照合するときにだけ必要です。
+  script: skills/yomitoku/scripts/check_findings.py
+  example: python3 skills/yomitoku/scripts/check_findings.py --help
+  notes: >-
+    実行例は rebul のルートから試せます。照合にはレビュー対象と同じ版のファイルと指摘ファイルを用意し、
+    README.md の「指摘の引用を照合する」に従ってください。
+    Python 3 を実行できない場合は、レビュー結果に「引用照合は未実行」と記載してください。
