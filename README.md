@@ -1,4 +1,4 @@
-# revul
+# rebul
 
 コードを書くときと、差分をレビューするときのためのエージェントスキル集です。
 
@@ -10,6 +10,17 @@
 ## 導入
 
 このリポジトリをクローンし、利用するエージェントのスキル検索先に `skills/` を指定するか、そのエージェントが指定する配置先に使いたいスキルのフォルダを丸ごとコピーしてください。`SKILL.md` と `references/`・`scripts/` の相対配置を保ちます。`kakikomu` から共通の出典をたどるには、両スキルを同じ親フォルダに置いてください。依頼時には、実装なら `kakikomu`、差分の評価なら `yomitoku` を指定します。
+
+### Pi の短縮コマンド
+
+| コマンド | 読み込むスキル | 入力例 |
+| --- | --- | --- |
+| `/kk` | [`kakikomu`](skills/kakikomu/SKILL.md) | `/kk FizzBuzz を実装して` |
+| `/yt` | [`yomitoku`](skills/yomitoku/SKILL.md) | `/yt main...HEAD をエラー処理に注目してレビューして` |
+
+`rebul` のルートで `pi` を起動し、プロジェクトを信頼すると、`.pi/prompts/` の[プロジェクト用テンプレート](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/prompt-templates.md)が登録されます。すでに同じルートで開いているセッションでは、反映に `/reload` を実行してください。テンプレートを無効にしている場合や、別のディレクトリで起動した場合は自動登録されません。
+
+利用には Pi の `read` ツールが必要です。短縮コマンドは、このリポジトリの `SKILL.md` を読むよう Pi に指示し、コマンドに続く引数をすべて依頼として渡します。引数なしの場合は、実装・レビュー・外部投稿を始めずに依頼内容を尋ねる指示になります。短縮コマンドを使うだけなら、別途スキルをインストールする必要はありません。既存のスキル名や導入方法は変わりません。
 
 ## `kakikomu` の実装例：Python の FizzBuzz
 
@@ -66,7 +77,7 @@ FizzBuzz
 
 ## 指摘の引用を照合する
 
-Python 3 の標準ライブラリのみを使用します。レビュー対象の差分と同じ版のファイルを手元に用意し、UTF-8 の指摘ファイルに `` [Important] src/example.py:3 `return total` `` のような見出しを1件1行で書きます。パスは対象リポジトリのルートからの相対パス（空白なし）です。以下は `revul` のルートから実行します。`findings.md` と `../review-target` は実際の指摘ファイルと対象リポジトリのパスに置き換えてください。
+Python 3 の標準ライブラリのみを使用します。レビュー対象の差分と同じ版のファイルを手元に用意し、UTF-8 の指摘ファイルに `` [Important] src/example.py:3 `return total` `` のような見出しを1件1行で書きます。パスは対象リポジトリのルートからの相対パス（空白なし）です。以下は `rebul` のルートから実行します。`findings.md` と `../review-target` は実際の指摘ファイルと対象リポジトリのパスに置き換えてください。
 
 ```sh
 python3 skills/yomitoku/scripts/check_findings.py --help
