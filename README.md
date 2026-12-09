@@ -24,7 +24,7 @@
 
 ## `kakikomu` の実装例：Python の FizzBuzz
 
-[`kakikomu`](skills/kakikomu/SKILL.md) の手順に沿って、1〜15を表示する FizzBuzz を実装・検証しました。3と5の両方で割り切れる数を先に判定し、`FizzBuzz` が `Fizz` や `Buzz` に置き換わらないようにしています。入力はコード内で生成するため、外部入力の検証は行いません。
+[`kakikomu`](skills/kakikomu/SKILL.md) の手順に沿って、1〜15を表示する FizzBuzz を実装・検証しました。`fizzbuzz` の docstring には、関数の役割と判定順の理由を書いています。入力はコード内で生成するため、外部入力の検証は行いません。
 
 次のコードを `fizzbuzz.py` に保存し、`python3 fizzbuzz.py` を実行してください。
 
@@ -37,7 +37,9 @@
 
 def fizzbuzz(number: int) -> str:
     """
-        1から15までの整数 number を受け取り、対応する表示文字列を返す。
+        整数を FizzBuzz のルールに従って表示用の文字列に変換する。
+
+        3と5の両方で割り切れる数を先に判定し、Fizz や Buzz だけを返すのを防ぐ。
     """
     if number % 15 == 0:
         return "FizzBuzz"
